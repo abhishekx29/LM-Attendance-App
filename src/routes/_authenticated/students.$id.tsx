@@ -6,6 +6,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Cake, Phone, Home, User } from "l
 import { supabase } from "@/integrations/supabase/client";
 import { StudentPhoto } from "@/components/StudentPhoto";
 import { EditStudentPhoto } from "@/components/EditStudentPhoto";
+import { DeleteStudentDialog } from "@/components/DeleteStudentDialog";
 import { fetchCurrentRole } from "@/lib/attendance";
 import { STATUS_META, type AttendanceStatus } from "@/lib/attendance";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -133,9 +134,14 @@ function StudentDetail() {
               <span>{s.admission_number}</span>
             </div>
           </div>
-          <div className="grid gap-1 text-right text-sm">
+          <div className="grid gap-2 text-right text-sm">
             <div className="text-3xl font-extrabold font-display text-primary">{totals.pct}%</div>
             <div className="text-xs text-muted-foreground">Attendance</div>
+            {roleQuery.data?.isAdmin && (
+              <div className="mt-1 flex justify-end">
+                <DeleteStudentDialog studentId={id} name={s.full_name} photoUrl={s.photo_url} />
+              </div>
+            )}
           </div>
         </div>
 
